@@ -19,20 +19,20 @@ public class InfnitySearch {
         while(target>arr[l])
         {
             int newf = l+1;
-            l= l + (l-f+1)*2;
+            l=l + (l-f +1);
             f=newf;
         }
         return binaryS(arr,target,f,l);
     }
     static int binaryS(int[] arr,int target,int f,int l)
     {
-        while(f<=l)
-        {
+        while (f<=l){
             int mid = f + (l-f)/2;
-            if(target<arr[mid])
-                l=mid-1;
-            else if(target>arr[mid])
+            if(target<arr[mid]){
+                l = mid-1;
+            } else if (target > arr[mid]) {
                 f=mid+1;
+            }
             else
                 return mid;
         }

@@ -2,7 +2,7 @@ package com.DSA;
 
 import java.util.Scanner;
 
-public class BSNeargestGreater {
+public class BSNeargestleast {
     public static void main(String[] args) {
         Scanner sc=new Scanner(System.in);
         System.out.println("enter size : ");
@@ -13,12 +13,12 @@ public class BSNeargestGreater {
             ar[m]=sc.nextInt();
         System.out.println("enter Target element : ");
         int target=sc.nextInt();
-        int k=binary(ar,target);
+        int k=floor(ar,target);
         System.out.println(k);
     }
-    static int binary(int[] arr,int target)
+    static int floor(int[] arr,int target)
     {
-        if(target>arr[arr.length-1])
+        if(target<arr[arr.length-1])
             return -1;
         int f =0;
         int l=arr.length-1;
@@ -47,6 +47,6 @@ public class BSNeargestGreater {
             else if(target > arr[mid])
                 f = mid + 1;
         }
-        return arr[f];
+        return arr[l];
     }
 }
